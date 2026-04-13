@@ -1,12 +1,20 @@
-export default function Home() {
+import type { Metadata } from 'next';
+import { Hero } from '@/components/home/Hero';
+import { FlowStrip } from '@/components/home/FlowStrip';
+import { ConceptCards } from '@/components/home/ConceptCards';
+
+export const metadata: Metadata = {
+  title: 'Password Security Visualizer — Learn bcrypt',
+  description:
+    'Interactive educational tool for learning secure password storage with bcrypt. Visual demos, guided walkthroughs, and quizzes.',
+};
+
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
-      <h1 className="text-4xl font-bold text-brand-neutral">
-        Password Security Visualizer
-      </h1>
-      <p className="mt-4 text-lg text-gray-600">
-        Learn why bcrypt matters for secure password storage.
-      </p>
-    </main>
+    <>
+      <Hero />
+      <FlowStrip />
+      <ConceptCards />
+    </>
   );
 }
