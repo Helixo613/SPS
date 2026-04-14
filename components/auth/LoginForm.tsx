@@ -1,21 +1,42 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useFormState, useFormStatus } from 'react-dom';
 import { loginUser } from '@/server/actions/auth';
 import type { AuthResult } from '@/lib/validation';
 import { cn } from '@/lib/utils';
 import { Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
+import { useState } from 'react';
 
 function FieldError({ errors }: { errors?: string[] }) {
   if (!errors?.length) return null;
   return <p className="mt-1 text-sm text-brand-insecure">{errors[0]}</p>;
 }
 
-export function LoginForm() {
-  const [state, formAction, isPending] = useActionState<AuthResult | null, FormData>(
-    loginUser,
-    null
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-secure hover:bg-brand-secure-dark text-white font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-brand-secure/25 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+    >
+      {pending ? (
+        <>
+          <Loader2 className="h-4 w-4 animate-spin" />
+          Signing in...
+        </>
+      ) : (
+        <>
+          <LogIn className="h-4 w-4" />
+          Sign In
+        </>
+      )}
+    </button>
   );
+}
+
+export function LoginForm() {
+  const [state, formAction] = useFormState<AuthResult | null, FormData>(loginUser, null);
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -90,23 +111,7 @@ export function LoginForm() {
         )}
 
         {/* Submit */}
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-secure hover:bg-brand-secure-dark text-white font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-brand-secure/25 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
-        >
-          {isPending ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Signing in...
-            </>
-          ) : (
-            <>
-              <LogIn className="h-4 w-4" />
-              Sign In
-            </>
-          )}
-        </button>
+        <SubmitButton />
       </form>
 
       {/* Educational: show failed comparison steps when bcrypt mismatch */}

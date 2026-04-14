@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { ShieldCheck, Hash, XCircle } from 'lucide-react';
 import { LoginForm } from '@/components/auth/LoginForm';
 
+export const runtime = 'nodejs';
+
 export const metadata: Metadata = {
   title: 'Sign In',
   description: 'Sign in to the Password Security Visualizer to explore bcrypt hashing',

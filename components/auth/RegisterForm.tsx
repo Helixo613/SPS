@@ -1,21 +1,42 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useFormState, useFormStatus } from 'react-dom';
 import { registerUser } from '@/server/actions/auth';
 import type { AuthResult } from '@/lib/validation';
 import { cn } from '@/lib/utils';
 import { Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
+import { useState } from 'react';
 
 function FieldError({ errors }: { errors?: string[] }) {
   if (!errors?.length) return null;
   return <p className="mt-1 text-sm text-brand-insecure">{errors[0]}</p>;
 }
 
-export function RegisterForm() {
-  const [state, formAction, isPending] = useActionState<AuthResult | null, FormData>(
-    registerUser,
-    null
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-secure hover:bg-brand-secure-dark text-white font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-brand-secure/25 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+    >
+      {pending ? (
+        <>
+          <Loader2 className="h-4 w-4 animate-spin" />
+          Creating account...
+        </>
+      ) : (
+        <>
+          <UserPlus className="h-4 w-4" />
+          Create Account
+        </>
+      )}
+    </button>
   );
+}
+
+export function RegisterForm() {
+  const [state, formAction] = useFormState<AuthResult | null, FormData>(registerUser, null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
@@ -124,23 +145,7 @@ export function RegisterForm() {
         )}
 
         {/* Submit */}
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-secure hover:bg-brand-secure-dark text-white font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-brand-secure/25 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
-        >
-          {isPending ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Creating account...
-            </>
-          ) : (
-            <>
-              <UserPlus className="h-4 w-4" />
-              Create Account
-            </>
-          )}
-        </button>
+        <SubmitButton />
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-500">

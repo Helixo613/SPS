@@ -1,7 +1,5 @@
 'use server';
-
-// CRITICAL: bcryptjs requires Node.js runtime — NOT Edge runtime
-export const runtime = 'nodejs';
+// bcryptjs is used here — route files must declare: export const runtime = 'nodejs'
 
 import bcrypt from 'bcryptjs';
 import { getIronSession } from 'iron-session';

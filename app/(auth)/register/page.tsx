@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Shield, Lock, Zap } from 'lucide-react';
 import { RegisterForm } from '@/components/auth/RegisterForm';
 
+export const runtime = 'nodejs';
+
 export const metadata: Metadata = {
   title: 'Create Account',
   description: 'Register to start exploring secure password storage with bcrypt',

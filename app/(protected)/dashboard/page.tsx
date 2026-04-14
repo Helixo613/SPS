@@ -4,6 +4,8 @@ import { ShieldCheck, LogOut, Lock, Zap, Database, CheckCircle2 } from 'lucide-r
 import { getSession } from '@/lib/auth';
 import { logoutUser } from '@/server/actions/auth';
 
+export const runtime = 'nodejs';
+
 export const metadata: Metadata = {
   title: 'Dashboard',
   description: 'Your secure session dashboard — see how your password was protected',
