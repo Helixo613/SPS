@@ -52,7 +52,7 @@ Build app/page.tsx landing page. Must include: project title, subtitle, two CTAs
 
 **Plans:**
 
-### Plan 2.1: Validation + lib/auth.ts + Session Setup
+4/4 plans complete
 
 Create lib/validation.ts with Zod schemas: registerSchema (email, password min 8 chars, confirmPassword), loginSchema (email, password). Create lib/auth.ts with getSession() using iron-session v8: sessionOptions with correct cookieName, httpOnly: true, secure: NODE_ENV === "production". Define SessionData type: { userId?, email?, isLoggedIn }.
 

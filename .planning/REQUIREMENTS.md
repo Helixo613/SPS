@@ -16,18 +16,18 @@
 
 ### Authentication (AUTH)
 
-- [ ] **AUTH-01**: User can register with valid email + password (min 8 chars) + confirm password; duplicate email rejected with clear error
-- [ ] **AUTH-02**: Registration hashes password server-side with bcryptjs (cost 10) and stores only the hash in DB — plaintext never persisted
-- [ ] **AUTH-03**: User can log in with email + password; bcrypt.compare() used server-side; no decryption involved
-- [ ] **AUTH-04**: Successful login creates an encrypted session cookie (iron-session) with `httpOnly: true` and `secure: true` in production
-- [ ] **AUTH-05**: Dashboard route (`/dashboard`) redirects unauthenticated users to `/login` via middleware
-- [ ] **AUTH-06**: User can log out, clearing the session cookie and redirecting to home
+- [x] **AUTH-01**: User can register with valid email + password (min 8 chars) + confirm password; duplicate email rejected with clear error
+- [x] **AUTH-02**: Registration hashes password server-side with bcryptjs (cost 10) and stores only the hash in DB — plaintext never persisted
+- [x] **AUTH-03**: User can log in with email + password; bcrypt.compare() used server-side; no decryption involved
+- [x] **AUTH-04**: Successful login creates an encrypted session cookie (iron-session) with `httpOnly: true` and `secure: true` in production
+- [x] **AUTH-05**: Dashboard route (`/dashboard`) redirects unauthenticated users to `/login` via middleware
+- [x] **AUTH-06**: User can log out, clearing the session cookie and redirecting to home
 
 ### Dashboard (DASH)
 
-- [ ] **DASH-01**: Authenticated dashboard displays logged-in user's email and session status
-- [ ] **DASH-02**: Dashboard shows a "how your password was handled securely" recap card with the 4-step summary
-- [ ] **DASH-03**: Logout button visible and functional on dashboard
+- [x] **DASH-01**: Authenticated dashboard displays logged-in user's email and session status
+- [x] **DASH-02**: Dashboard shows a "how your password was handled securely" recap card with the 4-step summary
+- [x] **DASH-03**: Logout button visible and functional on dashboard
 
 ### Registration Visualizer (REGV)
 
@@ -79,7 +79,7 @@
 - [ ] **DEPL-03**: Seeded demo account available (demo@example.com / DemoPass123) with clear demo-only label
 - [ ] **DEPL-04**: `DATABASE_URL` and `SECRET_COOKIE_PASSWORD` environment variables documented in `.env.example`
 - [ ] **DEPL-05**: App deployable to Vercel with no additional configuration beyond env vars
-- [ ] **DEPL-06**: All auth routes export `runtime = "nodejs"` (not Edge runtime)
+- [x] **DEPL-06**: All auth routes export `runtime = "nodejs"` (not Edge runtime)
 
 ## v2 Requirements
 
@@ -116,15 +116,15 @@ Updated during roadmap creation.
 | FOUND-04 | Phase 1 | Pending |
 | FOUND-05 | Phase 1 | Pending |
 | FOUND-06 | Phase 1 | Pending |
-| AUTH-01 | Phase 2 | Pending |
-| AUTH-02 | Phase 2 | Pending |
-| AUTH-03 | Phase 2 | Pending |
-| AUTH-04 | Phase 2 | Pending |
-| AUTH-05 | Phase 2 | Pending |
-| AUTH-06 | Phase 2 | Pending |
-| DASH-01 | Phase 2 | Pending |
-| DASH-02 | Phase 2 | Pending |
-| DASH-03 | Phase 2 | Pending |
+| AUTH-01 | Phase 2 | Complete |
+| AUTH-02 | Phase 2 | Complete |
+| AUTH-03 | Phase 2 | Complete |
+| AUTH-04 | Phase 2 | Complete |
+| AUTH-05 | Phase 2 | Complete |
+| AUTH-06 | Phase 2 | Complete |
+| DASH-01 | Phase 2 | Complete |
+| DASH-02 | Phase 2 | Complete |
+| DASH-03 | Phase 2 | Complete |
 | REGV-01 | Phase 3 | Pending |
 | REGV-02 | Phase 3 | Pending |
 | REGV-03 | Phase 3 | Pending |
@@ -158,7 +158,7 @@ Updated during roadmap creation.
 | DEPL-03 | Phase 6 | Pending |
 | DEPL-04 | Phase 7 | Pending |
 | DEPL-05 | Phase 7 | Pending |
-| DEPL-06 | Phase 2 | Pending |
+| DEPL-06 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 46 total
