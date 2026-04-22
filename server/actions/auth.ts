@@ -58,20 +58,20 @@ export async function registerUser(
     session.isLoggedIn = true;
     await session.save();
 
-    // redirect() throws a special Next.js error internally — must be outside try/catch
+    // Return hash steps for visualizer — client will redirect after animation
+    return {
+      success: true,
+      steps: {
+        passwordReceived: '••••••••',
+        saltGenerated: hash.substring(0, 29),
+        hashGenerated: hash,
+        storedHash: hash,
+      },
+    };
   } catch (err: unknown) {
-    // Re-throw Next.js redirect errors
-    if (
-      err instanceof Error &&
-      (err.message === 'NEXT_REDIRECT' || err.message.includes('NEXT_REDIRECT'))
-    ) {
-      throw err;
-    }
     console.error('registerUser error:', err);
     return { success: false, error: 'Registration failed. Please try again.' };
   }
-
-  redirect('/dashboard');
 }
 
 /**
@@ -129,18 +129,12 @@ export async function loginUser(
     session.email = user.email as string;
     session.isLoggedIn = true;
     await session.save();
+    // Return success — client will redirect after showing visualizer animation
+    return { success: true };
   } catch (err: unknown) {
-    if (
-      err instanceof Error &&
-      (err.message === 'NEXT_REDIRECT' || err.message.includes('NEXT_REDIRECT'))
-    ) {
-      throw err;
-    }
     console.error('loginUser error:', err);
     return { success: false, error: 'Login failed. Please try again.' };
   }
-
-  redirect('/dashboard');
 }
 
 /**
